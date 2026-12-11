@@ -6,6 +6,18 @@ requires-python = ">=3.13"
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P5D"
 
+[options.exclude-newer-package]
+asfcycle = false
+
+[[package]]
+name = "asfcycle"
+version = "0.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/87/3f/3e24c2cd907a670a0921f1ea54df143b630158b644a0456f19e2cddc435b/asfcycle-0.0.1.tar.gz", hash = "sha256:9da038ad101e42815a5249219a61bbc49a2d773239ad3f9fb5aedd9de7960872", size = 14844, upload-time = "2026-12-11T16:04:39.302Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/ca/36e81bb02bfd8a36533028c0a055c352d22ef890232cf2e9f675e45cc101/asfcycle-0.0.1-py3-none-any.whl", hash = "sha256:62df562a3497fef8e32bf443e38f142535a5ed7aef8860f39b7c41c99f55f6ab", size = 21195, upload-time = "2026-12-11T16:04:38.202Z" },
+]
+
 [[package]]
 name = "asfexample"
 version = "0.0.6.dev0+dev"
@@ -22,6 +34,9 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "zizmor" },
+]
+release = [
+    { name = "asfcycle" },
 ]
 test = [
     { name = "pytest" },
@@ -41,6 +56,7 @@ dev = [
     { name = "ruff" },
     { name = "zizmor" },
 ]
+release = [{ name = "asfcycle", specifier = "==0.0.1" }]
 test = [{ name = "pytest" }]
 
 [[package]]

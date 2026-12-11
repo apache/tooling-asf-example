@@ -29,6 +29,7 @@ asfexample = "asfexample:main"
 
 [dependency-groups]
 dev = [{ include-group = "test" }, "prek", "pyright", "ruff", "zizmor"]
+release = ["asfcycle==0.0.1"]
 test = ["pytest"]
 
 [tool.ruff]
@@ -52,3 +53,4 @@ select = [
 
 [tool.uv]
 exclude-newer = "5 days"
+exclude-newer-package = { asfcycle = false }

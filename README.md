@@ -44,11 +44,13 @@ These packaging conventions are proposed only for ASF Infra and Tooling packages
 
 ## Releasing
 
-To release, run `sh scripts/phase.sh release` on an up to date `main`. It changes the version from `0.0.N.dev0+dev` to `0.0.N`, commits, tags that commit `v0.0.N`, and pushes the commit and the tag together.
+Releases are made with [asfcycle](https://github.com/apache/tooling-asfcycle), which also checks the version scheme, the GitHub settings, the tool pins and the wheel in CI.
+
+To release, run `uv run --frozen --only-group release asfcycle release` on an up to date `main`. It changes the version from `0.0.N.dev0+dev` to `0.0.N`, commits, tags that commit `v0.0.N`, and pushes the commit and the tag together.
 
 The upload waits until two members of ASF Tooling approve it at https://releases.apache.org/gates.
 
-Afterwards, run `sh scripts/phase.sh develop` to change the version to `0.0.(N+1).dev0+dev`, commit, and push.
+Straight afterwards, without waiting for the approval, run `uv run --frozen --only-group release asfcycle develop` to change the version to `0.0.(N+1).dev0+dev`, commit, and push.
 
 ## Development
 

@@ -59,9 +59,8 @@ repo = "local"
 [[repos.hooks]]
 id = "version"
 name = "version scheme"
-language = "python"
-language_version = "3.13"
-entry = "python -I scripts/check_version.py"
+language = "system"
+entry = "uv run --frozen --only-group release asfcycle check version"
 always_run = true
 pass_filenames = false
 stages = ["pre-commit", "pre-push"]
