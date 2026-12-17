@@ -20,7 +20,7 @@ wheels = [
 
 [[package]]
 name = "asfexample"
-version = "0.0.7.dev0+dev"
+version = "0.0.7"
 source = { editable = "." }
 dependencies = [
     { name = "pygit2" },
