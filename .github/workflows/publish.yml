@@ -88,8 +88,32 @@ jobs:
       - run: test "$(uv run --no-sync asfexample --version)" = "${GITHUB_REF_NAME#v}"
         if: github.ref_type == 'tag'
 
-  publish:
+  upload:
     needs: [check, build, test]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - run: for f in *; do sha512sum "$f" > "$f.sha512"; done
+        working-directory: dist
+      - id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: apache/tooling-actions/upload-to-atr@526e3c794e47ba6d24d0263346261ef29c530714
+        with:
+          project: tooling-asfexample
+          version: ${{ steps.version.outputs.version }}
+
+  publish:
+    needs: [check, build, test, upload]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     environment: pypi
