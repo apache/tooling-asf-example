@@ -38,7 +38,7 @@ jobs:
           sha256sum dist/*
 
       - name: Upload to ATR using a local composite action
-        uses: apache/tooling-actions/upload-to-atr@526e3c794e47ba6d24d0263346261ef29c530714
+        uses: apache/tooling-actions/upload-to-atr@d2badc71f7908ccb4ec94fe2f64b2f85f061b5a2
         with:
           project: tooling
           version: ${{ inputs.version }}
