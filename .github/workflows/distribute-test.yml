@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Distribute from ATR
-        uses: apache/tooling-actions/atr-distribute-test@526e3c794e47ba6d24d0263346261ef29c530714
+        uses: apache/tooling-actions/atr-distribute-test@d2badc71f7908ccb4ec94fe2f64b2f85f061b5a2
         with:
           platform: ${{ inputs.platform }}
           distribution-package: ${{ inputs.distribution-package }}
